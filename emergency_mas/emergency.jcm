@@ -1,0 +1,32 @@
+mas emergency_prototype {
+    agent triage_agent
+    agent coordinator
+    agent escalation_agent
+    agent incident_agent
+    agent replanning_agent
+
+    // Spawn 3 Local Agents
+    agent local_police : local_service.asl {
+        beliefs: my_type("police")
+    }
+    agent local_ambulance : local_service.asl {
+        beliefs: my_type("ambulance")
+    }
+    agent local_fire : local_service.asl {
+        beliefs: my_type("fire_truck")
+    }
+
+    // Spawn 3 Regional Agents
+    agent regional_police : regional_service.asl {
+        beliefs: my_type("police")
+    }
+    agent regional_ambulance : regional_service.asl {
+        beliefs: my_type("ambulance")
+    }
+    agent regional_fire : regional_service.asl {
+        beliefs: my_type("fire_truck")
+    }
+
+    // National is the wildcard
+    agent national_service
+}
