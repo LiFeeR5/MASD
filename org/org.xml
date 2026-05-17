@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?xml-stylesheet href="http://moise.sourceforge.net/xml/os.xsl" type="text/xsl" ?>
+
+<organisational-specification id="emergency_response_organisation"
+    os-version="0.8" xmlns="http://moise.sourceforge.net/os"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://moise.sourceforge.net/os
+                        http://moise.sourceforge.net/xml/os.xsd">
+
+    <structural-specification>
+
+        <role-definitions>
+            <role id="triage_coordinator" />
+            <role id="response_coordinator" />
+            <role id="situation_assessor" />
+            <role id="resource_allocator" />
+            <role id="incident_manager" />
+            <role id="escalation_manager" />
+            <role id="ambulance_service" />
+            <role id="police_service" />
+            <role id="fire_service" />
+            <role id="national_support_service" />
+            <role id="replanning_manager" />
+        </role-definitions>
+
+        <group-specification id="emergency_response_group">
+            <links>
+                <!-- External links from call_triage_group -->
+                <link from="triage_coordinator"
+                    to="response_coordinator"
+                    type="communication"
+                    scope="inter-group" />
+                <link from="triage_coordinator"
+                    to="incident_manager"
+                    type="communication"
+                    scope="inter-group" />
+                <link from="triage_coordinator"
+                    to="escalation_manager"
+                    type="communication"
+                    scope="inter-group" />
+                <!-- External links between incident_organization_group and service groups -->
+                <link from="response_coordinator"
+                    to="ambulance_service"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="response_coordinator"
+                    to="police_service"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="response_coordinator"
+                    to="fire_service"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="response_coordinator"
+                    to="national_support_service"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <!-- External links between incident_organization_group and during_incident_organization_group -->
+                <link from="resource_allocator"
+                    to="incident_manager"
+                    type="communication"
+                    scope="inter-group" />
+                <link from="response_coordinator"
+                    to="incident_manager"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="escalation_manager"
+                    to="response_coordinator"
+                    type="communication"
+                    scope="inter-group" />
+                <link from="escalation_manager"
+                    to="national_support_service"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <!-- External acquaintance links from incident_manager to assigned services -->
+                <link from="incident_manager"
+                    to="ambulance_service"
+                    type="acquaintance"
+                    scope="inter-group" />
+                <link from="incident_manager"
+                    to="police_service"
+                    type="acquaintance"
+                    scope="inter-group" />
+                <link from="incident_manager"
+                    to="fire_service"
+                    type="acquaintance"
+                    scope="inter-group" />
+                <!-- External links from replanning_group -->
+                <link from="replanning_manager"
+                    to="incident_manager"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="replanning_manager"
+                    to="situation_assessor"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="replanning_manager"
+                    to="resource_allocator"
+                    type="communication"
+                    scope="inter-group"
+                    bi-dir="true" />
+                <link from="resource_allocator"
+                    to="replanning_manager"
+                    type="authority"
+                    scope="inter-group" />
+            </links>
+            <subgroups>
+                <group-specification id="call_triage_group" min="1" max="1">
+                    <roles>
+                        <role id="triage_coordinator" min="1" max="1" />
+                    </roles>
+                </group-specification>
+                <group-specification id="incident_organization_group" min="1" max="1">
+                    <roles>
+                        <role id="response_coordinator" min="1" max="1" />
+                        <role id="situation_assessor" min="1" max="1" />
+                        <role id="resource_allocator" min="1" max="1" />
+                    </roles>
+                    <links>
+                        <link from="response_coordinator"
+                            to="situation_assessor"
+                            type="communication"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="response_coordinator"
+                            to="resource_allocator"
+                            type="communication"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="resource_allocator"
+                            to="response_coordinator"
+                            type="authority"
+                            scope="intra-group" />
+                    </links>
+                </group-specification>
+                <group-specification id="during_incident_organization_group" min="1" max="1">
+                    <roles>
+                        <role id="incident_manager" min="1" max="1" />
+                        <role id="escalation_manager" min="1" max="1" />
+                    </roles>
+                    <links>
+                        <link from="incident_manager"
+                            to="escalation_manager"
+                            type="communication"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="escalation_manager"
+                            to="incident_manager"
+                            type="authority"
+                            scope="intra-group" />
+                    </links>
+                </group-specification>
+                <group-specification id="local_services_group" min="1" max="1">
+                    <roles>
+                        <role id="ambulance_service" min="0" max="1" />
+                        <role id="police_service" min="0" max="1" />
+                        <role id="fire_service" min="0" max="1" />
+                    </roles>
+                    <links>
+                        <link from="ambulance_service"
+                            to="police_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="ambulance_service"
+                            to="fire_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="police_service"
+                            to="fire_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                    </links>
+                </group-specification>
+                <group-specification id="regional_services_group" min="0" max="1">
+                    <roles>
+                        <role id="ambulance_service" min="0" max="1" />
+                        <role id="police_service" min="0" max="1" />
+                        <role id="fire_service" min="0" max="1" />
+                    </roles>
+                    <links>
+                        <link from="ambulance_service"
+                            to="police_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="ambulance_service"
+                            to="fire_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                        <link from="police_service"
+                            to="fire_service"
+                            type="acquaintance"
+                            scope="intra-group"
+                            bi-dir="true" />
+                    </links>
+                </group-specification>
+                <group-specification id="national_support_group" min="0" max="1">
+                    <roles>
+                        <role id="national_support_service" min="0" max="1" />
+                    </roles>
+                </group-specification>
+                <group-specification id="replanning_group" min="0" max="1">
+                    <roles>
+                        <role id="replanning_manager" min="1" max="1" />
+                    </roles>
+                </group-specification>
+            </subgroups>
+        </group-specification>
+    </structural-specification>
+
+
+    <!-- <functional-specification>
+        <scheme id="triage_scheme">
+            <goal id="perform_triage">
+                <plan operator="sequence">
+                    <goal id="receive_emergency_report" />
+                    <goal id="classify_incident_type" />
+                    <goal id="assess_incident_severity" />
+                    <goal id="identify_required_services" />
+                    <goal id="determine_emergency_level" />
+                    <goal id="publish_incident_requirements" />
+                </plan>
+            </goal>
+            <mission id="m_triage" min="1" max="1">
+                <goal id="receive_emergency_report" />
+                <goal id="classify_incident_type" />
+                <goal id="assess_incident_severity" />
+                <goal id="identify_required_services" />
+                <goal id="determine_emergency_level" />
+                <goal id="publish_incident_requirements" />
+            </mission>
+        </scheme>
+        <scheme id="incident_organization_scheme">
+            
+            <goal id="organize_incident_response">
+                <plan operator="sequence">
+                    <goal id="request_local_units" />
+                    <goal id="receive_candidate_proposals" />
+                    <goal id="send_candidate_proposals_to_situation_assessor" />
+                    <goal id="receive_candidate_proposals_for_assessment" />
+                    <goal id="evaluate_if_candidate_unit_is_appropriate" />
+                    <goal id="estimate_travel_time" />
+                    <goal id="evaluate_route_conditions" />
+                    <goal id="estimate_intervention_time" />
+                    <goal id="estimate_needed_resources" />
+                    <goal id="evaluate_response_feasibility" />
+                    <goal id="return_feasible_candidate_proposals" />
+                    <goal id="receive_feasible_candidate_proposals" />
+                    <goal id="compare_feasible_candidate_proposals" />
+                    <goal id="rank_feasible_candidate_proposals" />
+                    <goal id="request_additional_support" />
+                    <goal id="send_ranked_feasible_proposals_to_resource_allocator" />
+                    <goal id="receive_ranked_feasible_proposals" />
+                    <goal id="select_units_to_assign" />
+                    <goal id="make_final_assignment_decision" />
+                    <goal id="assign_selected_units_to_incident" />
+                    <goal id="reject_non_selected_units" />
+                    <goal id="inform_response_coordinator_about_assignment" />
+                    <goal id="coordinate_large_scale_resource_allocation" />
+                    <goal id="receive_final_assignment_decision" />
+                    <goal id="communicate_acceptance_refusal_to_services" />
+                </plan>
+            </goal>
+            <goal id="request_additional_support">
+                <plan operator="choice">
+                    <goal id="no_additional_support_needed" />
+                    <goal id="request_regional_support_for_organization" />
+                    <goal id="request_national_support" />
+                </plan>
+            </goal>
+            <goal id="request_regional_support_for_organization">
+                <plan operator="sequence">
+                    <goal id="request_inter_municipal_units" />
+                    <goal id="coordinate_across_municipalities" />
+                </plan>
+            </goal>
+            <mission id="m_response_coordination" min="1" max="1">
+                <goal id="request_local_units" />
+                <goal id="receive_candidate_proposals" />
+                <goal id="send_candidate_proposals_to_situation_assessor" />
+                <goal id="receive_feasible_candidate_proposals" />
+                <goal id="compare_feasible_candidate_proposals" />
+                <goal id="rank_feasible_candidate_proposals" />
+                <goal id="send_ranked_feasible_proposals_to_resource_allocator" />
+                <goal id="receive_final_assignment_decision" />
+                <goal id="communicate_acceptance_refusal_to_services" />
+                <goal id="request_additional_support" />
+            </mission>
+            <mission id="m_situation_assessment" min="1" max="1">
+                <goal id="receive_candidate_proposals_for_assessment" />
+                <goal id="evaluate_if_candidate_unit_is_appropriate" />
+                <goal id="estimate_travel_time" />
+                <goal id="evaluate_route_conditions" />
+                <goal id="estimate_intervention_time" />
+                <goal id="estimate_needed_resources" />
+                <goal id="evaluate_response_feasibility" />
+                <goal id="return_feasible_candidate_proposals" />
+            </mission>
+            <mission id="m_resource_allocation" min="1" max="1">
+                <goal id="receive_ranked_feasible_proposals" />
+                <goal id="select_units_to_assign" />
+                <goal id="make_final_assignment_decision" />
+                <goal id="assign_selected_units_to_incident" />
+                <goal id="reject_non_selected_units" />
+                <goal id="inform_response_coordinator_about_assignment" />
+                <goal id="coordinate_large_scale_resource_allocation" />
+            </mission>
+        </scheme>
+        <scheme id="incident_management_scheme">
+            <goal id="manage_active_incident">
+                <plan operator="sequence">
+                    <goal id="update_incident_priority" />
+                    <goal id="track_incident_evolution" />
+                    <goal id="ensure_required_services_arrive" />
+                    <goal id="detect_completion_conditions" />
+                    <goal id="close_incident" />
+                </plan>
+            </goal>
+            <mission id="m_incident_management" min="1" max="1">
+                <goal id="update_incident_priority" />
+                <goal id="track_incident_evolution" />
+                <goal id="ensure_required_services_arrive" />
+                <goal id="detect_completion_conditions" />
+                <goal id="close_incident" />
+            </mission>
+        </scheme>
+        <scheme id="escalation_scheme">
+            <goal id="manage_escalation">
+                <plan operator="sequence">
+                    <goal id="detect_escalation_condition" />
+                    <goal id="handle_escalation_if_needed" />
+                </plan>
+            </goal>
+            <goal id="handle_escalation_if_needed">
+                <plan operator="choice">
+                    <goal id="no_escalation_needed" />
+                    <goal id="perform_escalation" />
+                </plan>
+            </goal>
+            <goal id="perform_escalation">
+                <plan operator="sequence">
+                    <goal id="trigger_level_transition" />
+                    <goal id="handle_escalation_level" />
+                </plan>
+            </goal>
+            <goal id="handle_escalation_level">
+                <plan operator="choice">
+                    <goal id="escalate_to_regional_response" />
+                    <goal id="escalate_to_national_response" />
+                    <goal id="escalate_to_regional_then_national_response" />
+                </plan>
+            </goal>
+            <goal id="escalate_to_regional_response">
+                <plan operator="sequence">
+                    <goal id="escalate_to_regional_level" />
+                    <goal id="request_regional_support" />
+                    <goal id="integrate_regional_units" />
+                </plan>
+            </goal>
+            <goal id="escalate_to_national_response">
+                <plan operator="sequence">
+                    <goal id="escalate_to_national_level" />
+                    <goal id="request_national_support_for_escalation" />
+                    <goal id="integrate_national_units" />
+                </plan>
+            </goal>
+            <goal id="escalate_to_regional_then_national_response">
+                <plan operator="sequence">
+                    <goal id="escalate_to_regional_response" />
+                    <goal id="escalate_to_national_response" />
+                </plan>
+            </goal>
+            <mission id="m_escalation" min="1" max="1">
+                <goal id="detect_escalation_condition" />
+                <goal id="handle_escalation_if_needed" />
+            </mission>
+        </scheme>
+        <scheme id="local_services_scheme">
+            <goal id="provide_local_service_response">
+                <plan operator="sequence">
+                    <goal id="know_local_units_status" />
+                    <goal id="know_local_units_position" />
+                    <goal id="know_local_units_capabilities" />
+                    <goal id="respond_to_local_participation_requests" />
+                    <goal id="return_local_proposals" />
+                </plan>
+            </goal>
+            <mission id="m_local_service_response" min="0" max="10">
+                <goal id="know_local_units_status" />
+                <goal id="know_local_units_position" />
+                <goal id="know_local_units_capabilities" />
+                <goal id="respond_to_local_participation_requests" />
+                <goal id="return_local_proposals" />
+            </mission>
+        </scheme>
+        <scheme id="regional_services_scheme">
+            <goal id="provide_regional_service_response">
+                <plan operator="sequence">
+                    <goal id="know_regional_units_status" />
+                    <goal id="know_regional_units_position" />
+                    <goal id="know_regional_units_capabilities" />
+                    <goal id="respond_to_regional_participation_requests" />
+                    <goal id="return_regional_proposals" />
+                </plan>
+            </goal>
+            <mission id="m_regional_service_response" min="0" max="10">
+                <goal id="know_regional_units_status" />
+                <goal id="know_regional_units_position" />
+                <goal id="know_regional_units_capabilities" />
+                <goal id="respond_to_regional_participation_requests" />
+                <goal id="return_regional_proposals" />
+            </mission>
+        </scheme>
+        <scheme id="national_support_scheme">
+            <goal id="provide_national_support">
+                <plan operator="sequence">
+                    <goal id="know_military_support_availability" />
+                    <goal id="respond_to_national_support_requests" />
+                    <goal id="provide_national_level_availability" />
+                </plan>
+            </goal>
+            <mission id="m_national_support" min="0" max="1">
+                <goal id="know_military_support_availability" />
+                <goal id="respond_to_national_support_requests" />
+                <goal id="provide_national_level_availability" />
+            </mission>
+        </scheme>
+        <scheme id="replanning_scheme">
+            <goal id="manage_replanning">
+                <plan operator="sequence">
+                    <goal id="detect_conflicts_between_incidents" />
+                    <goal id="handle_replanning_if_needed" />
+                </plan>
+            </goal>
+            <goal id="handle_replanning_if_needed">
+                <plan operator="choice">
+                    <goal id="no_replanning_needed" />
+                    <goal id="perform_unit_reassignment_evaluation" />
+                </plan>
+            </goal>
+            <goal id="perform_unit_reassignment_evaluation">
+                <plan operator="sequence">
+                    <goal id="evaluate_unit_reassignment" />
+                    <goal id="propose_unit_reassignment" />
+                </plan>
+            </goal>
+            <mission id="m_replanning" min="1" max="1">
+                <goal id="detect_conflicts_between_incidents" />
+                <goal id="handle_replanning_if_needed" />
+            </mission>
+            
+        </scheme>
+    </functional-specification> -->
+
+    <functional-specification>
+        <scheme id="triage_scheme">
+            <goal id="perform_triage">
+                <plan operator="sequence">
+                    <goal id="receive_emergency_report" />
+                    <goal id="classify_incident_type" />
+                    <goal id="assess_incident_severity" />
+                    <goal id="identify_required_services" />
+                    <goal id="determine_emergency_level" />
+                    <goal id="publish_incident_requirements" />
+                </plan>
+            </goal>
+
+            <mission id="m_triage" min="1" max="1">
+                <goal id="receive_emergency_report" />
+                <goal id="classify_incident_type" />
+                <goal id="assess_incident_severity" />
+                <goal id="identify_required_services" />
+                <goal id="determine_emergency_level" />
+                <goal id="publish_incident_requirements" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="incident_organization_scheme">
+
+            <goal id="organize_incident_response">
+                <plan operator="sequence">
+                    <goal id="request_local_units" />
+                    <goal id="receive_candidate_proposals" />
+                    <goal id="send_candidate_proposals_to_situation_assessor" />
+                    <goal id="receive_candidate_proposals_for_assessment" />
+                    <goal id="evaluate_if_candidate_unit_is_appropriate" />
+                    <goal id="estimate_travel_time" />
+                    <goal id="evaluate_route_conditions" />
+                    <goal id="estimate_intervention_time" />
+                    <goal id="estimate_needed_resources" />
+                    <goal id="evaluate_response_feasibility" />
+                    <goal id="return_feasible_candidate_proposals" />
+                    <goal id="receive_feasible_candidate_proposals" />
+                    <goal id="compare_feasible_candidate_proposals" />
+                    <goal id="rank_feasible_candidate_proposals" />
+                    <goal id="request_additional_support">
+                        <plan operator="choice">
+                            <goal id="no_additional_support_needed" />
+                            <goal id="request_regional_support_for_organization">
+                                <plan operator="sequence">
+                                    <goal id="request_inter_municipal_units" />
+                                    <goal id="coordinate_across_municipalities" />
+                                </plan>
+                            </goal>
+                            <goal id="request_national_support" />
+                        </plan>
+                    </goal>
+                    <goal id="send_ranked_feasible_proposals_to_resource_allocator" />
+                    <goal id="receive_ranked_feasible_proposals" />
+                    <goal id="select_units_to_assign" />
+                    <goal id="make_final_assignment_decision" />
+                    <goal id="assign_selected_units_to_incident" />
+                    <goal id="reject_non_selected_units" />
+                    <goal id="inform_response_coordinator_about_assignment" />
+                    <goal id="coordinate_large_scale_resource_allocation" />
+                    <goal id="receive_final_assignment_decision" />
+                    <goal id="communicate_acceptance_refusal_to_services" />
+                </plan>
+            </goal>
+
+            <mission id="m_response_coordination" min="1" max="1">
+                <goal id="request_local_units" />
+                <goal id="receive_candidate_proposals" />
+                <goal id="send_candidate_proposals_to_situation_assessor" />
+                <goal id="receive_feasible_candidate_proposals" />
+                <goal id="compare_feasible_candidate_proposals" />
+                <goal id="rank_feasible_candidate_proposals" />
+                <goal id="send_ranked_feasible_proposals_to_resource_allocator" />
+                <goal id="receive_final_assignment_decision" />
+                <goal id="communicate_acceptance_refusal_to_services" />
+                <goal id="request_additional_support" />
+            </mission>
+
+            <mission id="m_situation_assessment" min="1" max="1">
+                <goal id="receive_candidate_proposals_for_assessment" />
+                <goal id="evaluate_if_candidate_unit_is_appropriate" />
+                <goal id="estimate_travel_time" />
+                <goal id="evaluate_route_conditions" />
+                <goal id="estimate_intervention_time" />
+                <goal id="estimate_needed_resources" />
+                <goal id="evaluate_response_feasibility" />
+                <goal id="return_feasible_candidate_proposals" />
+            </mission>
+
+            <mission id="m_resource_allocation" min="1" max="1">
+                <goal id="receive_ranked_feasible_proposals" />
+                <goal id="select_units_to_assign" />
+                <goal id="make_final_assignment_decision" />
+                <goal id="assign_selected_units_to_incident" />
+                <goal id="reject_non_selected_units" />
+                <goal id="inform_response_coordinator_about_assignment" />
+                <goal id="coordinate_large_scale_resource_allocation" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="incident_management_scheme">
+            <goal id="manage_active_incident">
+                <plan operator="sequence">
+                    <goal id="update_incident_priority" />
+                    <goal id="track_incident_evolution" />
+                    <goal id="ensure_required_services_arrive" />
+                    <goal id="detect_completion_conditions" />
+                    <goal id="close_incident" />
+                </plan>
+            </goal>
+
+            <mission id="m_incident_management" min="1" max="1">
+                <goal id="update_incident_priority" />
+                <goal id="track_incident_evolution" />
+                <goal id="ensure_required_services_arrive" />
+                <goal id="detect_completion_conditions" />
+                <goal id="close_incident" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="escalation_scheme">
+
+            <goal id="manage_escalation">
+                <plan operator="sequence">
+                    <goal id="detect_escalation_condition" />
+                    <goal id="handle_escalation_if_needed">
+                        <plan operator="choice">
+                            <goal id="no_escalation_needed" />
+                            <goal id="perform_escalation">
+                                <plan operator="sequence">
+                                    <goal id="trigger_level_transition" />
+                                    <goal id="handle_escalation_level">
+                                        <plan operator="choice">
+                                            <goal id="escalate_to_regional_response">
+                                                <plan operator="sequence">
+                                                    <goal id="escalate_to_regional_level" />
+                                                    <goal id="request_regional_support" />
+                                                    <goal id="integrate_regional_units" />
+                                                </plan>
+                                            </goal>
+                                            <goal id="escalate_to_national_response">
+                                                <plan operator="sequence">
+                                                    <goal id="escalate_to_national_level" />
+                                                    <goal id="request_national_support_for_escalation" />
+                                                    <goal id="integrate_national_units" />
+                                                </plan>
+                                            </goal>
+                                            <goal id="escalate_to_regional_then_national_response">
+                                                <plan operator="sequence">
+                                                    <goal id="escalate_to_regional_response" />
+                                                    <goal id="escalate_to_national_response" />
+                                                </plan>
+                                            </goal>
+                                        </plan>
+                                    </goal>
+                                </plan>
+                            </goal>
+                        </plan>
+                    </goal>
+                </plan>
+            </goal>
+            <mission id="m_escalation" min="1" max="1">
+                <goal id="detect_escalation_condition" />
+                <goal id="handle_escalation_if_needed" />
+            </mission>
+        </scheme>
+
+        <scheme id="local_services_scheme">
+            <goal id="provide_local_service_response">
+                <plan operator="sequence">
+                    <goal id="know_local_units_status" />
+                    <goal id="know_local_units_position" />
+                    <goal id="know_local_units_capabilities" />
+                    <goal id="respond_to_local_participation_requests" />
+                    <goal id="return_local_proposals" />
+                </plan>
+            </goal>
+
+            <mission id="m_local_service_response" min="0" max="10">
+                <goal id="know_local_units_status" />
+                <goal id="know_local_units_position" />
+                <goal id="know_local_units_capabilities" />
+                <goal id="respond_to_local_participation_requests" />
+                <goal id="return_local_proposals" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="regional_services_scheme">
+            <goal id="provide_regional_service_response">
+                <plan operator="sequence">
+                    <goal id="know_regional_units_status" />
+                    <goal id="know_regional_units_position" />
+                    <goal id="know_regional_units_capabilities" />
+                    <goal id="respond_to_regional_participation_requests" />
+                    <goal id="return_regional_proposals" />
+                </plan>
+            </goal>
+
+            <mission id="m_regional_service_response" min="0" max="10">
+                <goal id="know_regional_units_status" />
+                <goal id="know_regional_units_position" />
+                <goal id="know_regional_units_capabilities" />
+                <goal id="respond_to_regional_participation_requests" />
+                <goal id="return_regional_proposals" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="national_support_scheme">
+            <goal id="provide_national_support">
+                <plan operator="sequence">
+                    <goal id="know_military_support_availability" />
+                    <goal id="respond_to_national_support_requests" />
+                    <goal id="provide_national_level_availability" />
+                </plan>
+            </goal>
+
+            <mission id="m_national_support" min="0" max="1">
+                <goal id="know_military_support_availability" />
+                <goal id="respond_to_national_support_requests" />
+                <goal id="provide_national_level_availability" />
+            </mission>
+        </scheme>
+
+
+        <scheme id="replanning_scheme">
+            <goal id="manage_replanning">
+                <plan operator="sequence">
+                    <goal id="detect_conflicts_between_incidents" />
+                    <goal id="handle_replanning_if_needed">
+                        <plan operator="choice">
+                            <goal id="no_replanning_needed" />
+                            <goal id="perform_unit_reassignment_evaluation">
+                                <plan operator="sequence">
+                                    <goal id="evaluate_unit_reassignment" />
+                                    <goal id="propose_unit_reassignment" />
+                                </plan>
+                            </goal>
+                        </plan>
+                    </goal>
+                </plan>
+            </goal>
+            <mission id="m_replanning" min="1" max="1">
+                <goal id="detect_conflicts_between_incidents" />
+                <goal id="handle_replanning_if_needed" />
+            </mission>
+        </scheme>
+    </functional-specification>
+
+
+    <normative-specification>
+        <properties>
+            <property id="default_management" value="ignore" />
+        </properties>
+        <norm id="n_triage"
+            type="obligation"
+            role="triage_coordinator"
+            mission="m_triage" />
+        <norm id="n_response_coordination"
+            type="obligation"
+            role="response_coordinator"
+            mission="m_response_coordination" />
+        <norm id="n_situation_assessment"
+            type="obligation"
+            role="situation_assessor"
+            mission="m_situation_assessment" />
+        <norm id="n_resource_allocation"
+            type="obligation"
+            role="resource_allocator"
+            mission="m_resource_allocation" />
+        <norm id="n_incident_management"
+            type="obligation"
+            role="incident_manager"
+            mission="m_incident_management" />
+        <norm id="n_escalation"
+            type="obligation"
+            role="escalation_manager"
+            mission="m_escalation" />
+        <norm id="n_local_ambulance_service_response"
+            type="permission"
+            role="ambulance_service"
+            mission="m_local_service_response" />
+        <norm id="n_local_police_service_response"
+            type="permission"
+            role="police_service"
+            mission="m_local_service_response" />
+        <norm id="n_local_fire_service_response"
+            type="permission"
+            role="fire_service"
+            mission="m_local_service_response" />
+        <norm id="n_regional_ambulance_service_response"
+            type="permission"
+            role="ambulance_service"
+            mission="m_regional_service_response" />
+        <norm id="n_regional_police_service_response"
+            type="permission"
+            role="police_service"
+            mission="m_regional_service_response" />
+        <norm id="n_regional_fire_service_response"
+            type="permission"
+            role="fire_service"
+            mission="m_regional_service_response" />
+        <norm id="n_national_support"
+            type="permission"
+            role="national_support_service"
+            mission="m_national_support" />
+        <norm id="n_replanning"
+            type="obligation"
+            role="replanning_manager"
+            mission="m_replanning" />
+    </normative-specification>
+</organisational-specification>
